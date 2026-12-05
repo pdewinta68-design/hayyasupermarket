@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAYYA NATASAWAQQ — هَيَّا نَتَسَوَّقُ</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="logo">🛒 <b>HAYYA NATASAWAQQ</b> <span class="ar">هَيَّا نَتَسَوَّقُ</span></div>
+<div class="hud"><span id="avatar">🧒</span><span>💰 <b id="coins">100</b></span><span>⭐ <b id="stars">0</b></span></div></header>
+<nav id="nav"></nav>
+<main>
+<section id="home" class="view"><div class="hero card"><h1>هَيَّا نَتَسَوَّقُ</h1><p class="tag">"Let's Go Shopping and Learn Arabic!"</p>
+<p>Pilih karakter, lalu jelajahi pasar &amp; supermarket virtual. Semua transaksi hanya simulasi belajar.</p>
+<div id="chars"></div><button class="btn big" onclick="go('shop')">Mulai Belanja ▶</button></div></section>
+<section id="shop" class="view"><h2>🏪 Supermarket <span class="ar">السُّوقُ المَرْكَزِيُّ</span></h2><p class="hint">Klik produk untuk memasukkan ke keranjang &amp; mendengar namanya.</p>
+<div class="split"><div id="grid"></div><aside class="card"><h3>🧺 السَّلَّةُ</h3><div id="cart"></div><button class="btn" onclick="go('cashier')">Ke Kasir →</button> <button class="btn alt" onclick="cart={};renderCart()">Kosongkan</button></aside></div></section>
+<section id="mission" class="view"><h2>📝 Misi Daftar Belanja <span class="ar">قَائِمَةُ المُشْتَرَيَاتِ</span></h2><div class="card"><div id="mlist"></div><p id="mmsg"></p>
+<button class="btn" onclick="checkMission()">Periksa Keranjang ✔</button> <button class="btn alt" onclick="newMission()">Misi Baru 🔄</button> <button class="btn alt" onclick="go('shop')">Ke Rak 🏪</button></div></section>
+<section id="cashier" class="view"><h2>💵 Kasir <span class="ar">الصَّنْدُوقُ</span></h2><div class="card"><div id="bill"></div>
+<div class="bubble">الكَاشِيرُ: كَمِ الحِسَابُ؟ — <i>Berapa totalnya?</i></div>
+<p>Uang yang kamu bayarkan (klik untuk menambah):</p><div id="bills"></div><p>Dibayar: <b id="paid">0</b> ريال <button class="btn alt s" onclick="paid=0;$('paid').textContent=0">reset</button></p>
+<label>Kembalian (hitung sendiri): <input id="chg" type="number" min="0"></label> <button class="btn" onclick="pay()">Bayar 💳</button><p id="pmsg"></p></div></section>
+<section id="talk" class="view"><h2>💬 Dialog Pembeli &amp; Penjual <span class="ar">حِوَارٌ</span></h2><div class="card"><div id="scene"></div></div></section>
+<section id="practice" class="view"><h2>🎧 Latihan <span class="ar">اِسْتِمَاعٌ وَكَلَامٌ</span></h2>
+<div class="split"><div class="card"><h3>Istima' 🎧</h3><p>Dengarkan, lalu pilih gambar yang tepat.</p><button class="btn" onclick="listen()">🔊 Putar</button><div id="opts"></div><p id="lmsg"></p></div>
+<div class="card"><h3>Kalam 🎤</h3><p>Ucapkan kata ini:</p><div id="sw" class="big-word"></div><button class="btn" onclick="speakWord()">🔊 Contoh</button> <button class="btn alt" onclick="mic()">🎤 Ucapkan</button> <button class="btn alt" onclick="nextSW()">Kata lain ⏭</button><p id="smsg"></p></div></div></section>
+</main><script src="app.js"></script></body></html>
